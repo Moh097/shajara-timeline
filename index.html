@@ -431,6 +431,38 @@
             white-space: nowrap;
         }
 
+        /* Timeline badges (added) */
+        .item .meta {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            flex: 0 0 auto;
+            padding-top: 1px;
+        }
+
+        .due-badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(255, 255, 255, .04);
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .due-badge.soon {
+            border-color: rgba(251, 191, 36, .55);
+            background: rgba(251, 191, 36, .12);
+            color: rgba(232, 238, 255, .95);
+        }
+
+        .due-badge.overdue {
+            border-color: rgba(251, 113, 133, .55);
+            background: rgba(251, 113, 133, .12);
+            color: rgba(232, 238, 255, .95);
+        }
+
         .split {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -457,6 +489,10 @@
 
             .split {
                 grid-template-columns: 1fr
+            }
+
+            .progress {
+                width: 110px;
             }
         }
 
@@ -508,6 +544,12 @@
                 background: #fff !important
             }
 
+            .due-badge {
+                border: 1px solid #ddd !important;
+                background: #fff !important;
+                color: #111 !important;
+            }
+
             a {
                 color: #111 !important;
                 text-decoration: underline
@@ -530,6 +572,12 @@
         <main>
             <div class="container">
                 <div class="topbar">
+                    <div class="meta">
+                        <span class="tag"><strong>Plan window:</strong> 24 Feb 2026 → 19 Mar 2026</span>
+                        <span class="tag"><strong>Days in plan:</strong> <span id="planDays">—</span></span>
+                        <span class="tag"><strong>Remaining items:</strong> <span id="remainingTasks">—</span></span>
+                        <span class="tag"><strong>Buffer:</strong> 18–19 Mar (QA/fixes)</span>
+                    </div>
                     <div class="actions" style="display:flex; gap:10px; flex-wrap:wrap;">
                         <button class="btn" onclick="window.print()">Print / PDF</button>
                     </div>
@@ -630,11 +678,6 @@
                                     </div>
                                 </li>
 
-                                <li class="item" data-text="trend top trending topics chart">
-                                    <input type="checkbox" data-id="v-b-10">
-                                    <div class="text"><span class="label">Trend: Top trending topics chart</span>
-                                    </div>
-                                </li>
                                 <li class="item" data-text="trend posts by source chart">
                                     <input type="checkbox" data-id="v-b-11">
                                     <div class="text"><span class="label">Trend: Posts by source chart</span></div>
@@ -687,11 +730,6 @@
                                     <input type="checkbox" data-id="v-c-04" checked>
                                     <div class="text"><span class="label">Map filter: Source</span></div>
                                 </li>
-                                <li class="item" data-text="map filters topic">
-                                    <input type="checkbox" data-id="v-c-05">
-                                    <div class="text"><span class="label">Map filter: Topic</span></div>
-                                </li>
-
                                 <li class="item" data-text="refresh button reload latest">
                                     <input type="checkbox" data-id="v-c-11">
                                     <div class="text"><span class="label">Refresh button reloads latest</span></div>
@@ -776,157 +814,96 @@
                                     <input type="checkbox" data-id="v-d-16">
                                     <div class="text"><span class="label">Post Detail: Locations list</span></div>
                                 </li>
-                                <li class="item" data-text="post detail topic run metadata">
-                                    <input type="checkbox" data-id="v-d-17">
-                                    <div class="text"><span class="label">Post Detail: Topic + topic run
-                                            metadata</span></div>
-                                </li>
                             </ul>
                         </div>
-                    </details>
 
-                    <details class="section" data-role="viewer" id="viewer-topics">
-                        <summary>
-                            <div class="summary-left">
-                                <span class="badge good">E</span>
-                                <span class="title">Topics (BERTopic multi-run selection)</span>
-                            </div>
-                            <div class="summary-right">
-                                <span class="count">0/0</span>
-                                <div class="progress">
-                                    <div></div>
+                        <details class="section" data-role="viewer" id="viewer-overrides">
+                            <summary>
+                                <div class="summary-left">
+                                    <span class="badge good">F</span>
+                                    <span class="title">Human review & overrides (if permitted)</span>
                                 </div>
-                            </div>
-                        </summary>
-                        <div class="section-body">
-                            <ul class="checklist">
-                                <li class="item"
-                                    data-text="topics page shows selected topic run default 7 days configurable">
-                                    <input type="checkbox" data-id="v-e-01">
-                                    <div class="text"><span class="label">Topics page shows selected topic run
-                                            (default 7 days; project-configurable)</span></div>
-                                </li>
-                                <li class="item" data-text="topic shows label title">
-                                    <input type="checkbox" data-id="v-e-02">
-                                    <div class="text"><span class="label">Each topic shows: Topic label/title</span>
+                                <div class="summary-right">
+                                    <span class="count">0/0</span>
+                                    <div class="progress">
+                                        <div></div>
                                     </div>
-                                </li>
-                                <li class="item" data-text="topic shows top keywords">
-                                    <input type="checkbox" data-id="v-e-03">
-                                    <div class="text"><span class="label">Each topic shows: Top keywords</span>
-                                    </div>
-                                </li>
-                                <li class="item" data-text="topic shows example posts">
-                                    <input type="checkbox" data-id="v-e-04">
-                                    <div class="text"><span class="label">Each topic shows: Example posts</span>
-                                    </div>
-                                </li>
-                                <li class="item"
-                                    data-text="best run chosen by llm judge editable by admin user view only">
-                                    <input type="checkbox" data-id="v-e-06">
-                                    <div class="text"><span class="label">“Best run” chosen by LLM judge; editable
-                                            by admin (user view-only)</span></div>
-                                </li>
-                                <li class="item" data-text="global topics only for selected projects">
-                                    <input type="checkbox" data-id="v-e-07">
-                                    <div class="text"><span class="label">Global topics: only for selected
-                                            projects</span></div>
-                                </li>
-                            </ul>
-                        </div>
-                    </details>
-
-                    <details class="section" data-role="viewer" id="viewer-overrides">
-                        <summary>
-                            <div class="summary-left">
-                                <span class="badge good">F</span>
-                                <span class="title">Human review & overrides (if permitted)</span>
-                            </div>
-                            <div class="summary-right">
-                                <span class="count">0/0</span>
-                                <div class="progress">
-                                    <div></div>
                                 </div>
+                            </summary>
+                            <div class="section-body">
+                                <p class="muted small">V1 overrides: <strong>tension</strong>,
+                                    <strong>locations</strong>, <strong>topic</strong>. No approvals required
+                                    (single-step save).
+                                </p>
+                                <ul class="checklist">
+                                    <li class="item" data-text="override tension score">
+                                        <input type="checkbox" data-id="v-f-01">
+                                        <div class="text"><span class="label">Override tension score</span></div>
+                                    </li>
+                                    <li class="item" data-text="override locations pick from syria curated list">
+                                        <input type="checkbox" data-id="v-f-02">
+                                        <div class="text"><span class="label">Override location(s) (pick from Syria
+                                                curated list)</span></div>
+                                    </li>
+                                    <li class="item" data-text="override ui shows original model output">
+                                        <input type="checkbox" data-id="v-f-04">
+                                        <div class="text"><span class="label">Override UI shows: Original model
+                                                output</span></div>
+                                    </li>
+                                    <li class="item" data-text="override ui shows override value">
+                                        <input type="checkbox" data-id="v-f-05">
+                                        <div class="text"><span class="label">Override UI shows: Override value</span>
+                                        </div>
+                                    </li>
+                                    <li class="item" data-text="override ui shows who changed timestamp">
+                                        <input type="checkbox" data-id="v-f-06">
+                                        <div class="text"><span class="label">Override UI shows: Who changed it +
+                                                timestamp</span></div>
+                                    </li>
+                                    <li class="item" data-text="override ui optional note comment">
+                                        <input type="checkbox" data-id="v-f-07">
+                                        <div class="text"><span class="label">Override UI shows: Optional
+                                                note/comment</span></div>
+                                    </li>
+                                    <li class="item" data-text="no approvals required single step save">
+                                        <input type="checkbox" data-id="v-f-08">
+                                        <div class="text"><span class="label">No approvals required (single-step
+                                                save)</span></div>
+                                    </li>
+                                </ul>
                             </div>
-                        </summary>
-                        <div class="section-body">
-                            <p class="muted small">V1 overrides: <strong>tension</strong>,
-                                <strong>locations</strong>, <strong>topic</strong>. No approvals required
-                                (single-step save).
-                            </p>
-                            <ul class="checklist">
-                                <li class="item" data-text="override tension score">
-                                    <input type="checkbox" data-id="v-f-01">
-                                    <div class="text"><span class="label">Override tension score</span></div>
-                                </li>
-                                <li class="item" data-text="override locations pick from syria curated list">
-                                    <input type="checkbox" data-id="v-f-02">
-                                    <div class="text"><span class="label">Override location(s) (pick from Syria
-                                            curated list)</span></div>
-                                </li>
-                                <li class="item" data-text="override topic">
-                                    <input type="checkbox" data-id="v-f-03">
-                                    <div class="text"><span class="label">Override topic</span></div>
-                                </li>
+                        </details>
 
-                                <li class="item" data-text="override ui shows original model output">
-                                    <input type="checkbox" data-id="v-f-04">
-                                    <div class="text"><span class="label">Override UI shows: Original model
-                                            output</span></div>
-                                </li>
-                                <li class="item" data-text="override ui shows override value">
-                                    <input type="checkbox" data-id="v-f-05">
-                                    <div class="text"><span class="label">Override UI shows: Override value</span>
-                                    </div>
-                                </li>
-                                <li class="item" data-text="override ui shows who changed timestamp">
-                                    <input type="checkbox" data-id="v-f-06">
-                                    <div class="text"><span class="label">Override UI shows: Who changed it +
-                                            timestamp</span></div>
-                                </li>
-                                <li class="item" data-text="override ui optional note comment">
-                                    <input type="checkbox" data-id="v-f-07">
-                                    <div class="text"><span class="label">Override UI shows: Optional
-                                            note/comment</span></div>
-                                </li>
-                                <li class="item" data-text="no approvals required single step save">
-                                    <input type="checkbox" data-id="v-f-08">
-                                    <div class="text"><span class="label">No approvals required (single-step
-                                            save)</span></div>
-                                </li>
-                            </ul>
-                        </div>
-                    </details>
-
-                    <details class="section" data-role="viewer" id="viewer-nots">
-                        <summary>
-                            <div class="summary-left">
-                                <span class="badge warn">G</span>
-                                <span class="title">What users should NOT see / do</span>
-                            </div>
-                            <div class="summary-right">
-                                <span class="count">0/0</span>
-                                <div class="progress">
-                                    <div></div>
+                        <details class="section" data-role="viewer" id="viewer-nots">
+                            <summary>
+                                <div class="summary-left">
+                                    <span class="badge warn">G</span>
+                                    <span class="title">What users should NOT see / do</span>
                                 </div>
+                                <div class="summary-right">
+                                    <span class="count">0/0</span>
+                                    <div class="progress">
+                                        <div></div>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="section-body">
+                                <ul class="checklist">
+                                    <li class="item" data-text="no export feature csv">
+                                        <input type="checkbox" data-id="v-g-01" checked>
+                                        <div class="text"><span class="label">No export feature (CSV, etc.)</span></div>
+                                    </li>
+                                    <li class="item" data-text="no webhooks ui">
+                                        <input type="checkbox" data-id="v-g-02" checked>
+                                        <div class="text"><span class="label">No webhooks UI</span></div>
+                                    </li>
+                                    <li class="item" data-text="no seat limits ui">
+                                        <input type="checkbox" data-id="v-g-03" checked>
+                                        <div class="text"><span class="label">No “seat limits” UI</span></div>
+                                    </li>
+                                </ul>
                             </div>
-                        </summary>
-                        <div class="section-body">
-                            <ul class="checklist">
-                                <li class="item" data-text="no export feature csv">
-                                    <input type="checkbox" data-id="v-g-01" checked>
-                                    <div class="text"><span class="label">No export feature (CSV, etc.)</span></div>
-                                </li>
-                                <li class="item" data-text="no webhooks ui">
-                                    <input type="checkbox" data-id="v-g-02" checked>
-                                    <div class="text"><span class="label">No webhooks UI</span></div>
-                                </li>
-                                <li class="item" data-text="no seat limits ui">
-                                    <input type="checkbox" data-id="v-g-03" checked>
-                                    <div class="text"><span class="label">No “seat limits” UI</span></div>
-                                </li>
-                            </ul>
-                        </div>
+                        </details>
                     </details>
                 </div>
 
@@ -1005,11 +982,6 @@
                                     <input type="checkbox" data-id="a-b-03">
                                     <div class="text"><span class="label">Archive project (soft disable UI + stop
                                             jobs)</span></div>
-                                </li>
-                                <li class="item" data-text="project defaults topic window default">
-                                    <input type="checkbox" data-id="a-b-05">
-                                    <div class="text"><span class="label">Project default: Topic window default
-                                            (project-specific)</span></div>
                                 </li>
                                 <li class="item"
                                     data-text="project summary active sources enabled telegram x facebook phase 2">
@@ -1117,11 +1089,6 @@
                                     <div class="text"><span class="label">Permission toggle:
                                             <code>manage_locations_dictionary</code></span></div>
                                 </li>
-                                <li class="item" data-text="permission toggle manage_topics">
-                                    <input type="checkbox" data-id="a-c-16">
-                                    <div class="text"><span class="label">Permission toggle:
-                                            <code>manage_topics</code> (choose best run / relabel)</span></div>
-                                </li>
 
                                 <li class="item" data-text="audit trail on permission changes who when">
                                     <input type="checkbox" data-id="a-c-17">
@@ -1153,7 +1120,7 @@
                                 filters, scheduling.</p>
                             <ul class="checklist">
                                 <li class="item" data-text="create scrape configuration">
-                                    <input type="checkbox" data-id="a-d-01">
+                                    <input type="checkbox" data-id="a-d-01" checked>
                                     <div class="text"><span class="label">Create scrape configuration</span></div>
                                 </li>
                                 <li class="item" data-text="edit scrape configuration direct save">
@@ -1172,22 +1139,17 @@
                                             channels/groups</span></div>
                                 </li>
                                 <li class="item" data-text="configure sources x twitter handles keywords">
-                                    <input type="checkbox" data-id="a-d-05">
+                                    <input type="checkbox" data-id="a-d-05" checked>
                                     <div class="text"><span class="label">Configure sources: X (Twitter)
                                             handles/keywords</span></div>
                                 </li>
-                                <li class="item" data-text="configure sources facebook pages groups phase 2 only">
-                                    <input type="checkbox" data-id="a-d-06">
-                                    <div class="text"><span class="label">Configure sources: Facebook pages/groups
-                                            (Phase 2 only)</span></div>
-                                </li>
 
                                 <li class="item" data-text="configure keyword lists">
-                                    <input type="checkbox" data-id="a-d-07">
+                                    <input type="checkbox" data-id="a-d-07" checked>
                                     <div class="text"><span class="label">Configure keyword lists</span></div>
                                 </li>
                                 <li class="item" data-text="configure language filters">
-                                    <input type="checkbox" data-id="a-d-08">
+                                    <input type="checkbox" data-id="a-d-08" checked>
                                     <div class="text"><span class="label">Configure language filters</span></div>
                                 </li>
                                 <li class="item" data-text="configure schedule daily 1am optional more frequent">
@@ -1243,8 +1205,163 @@
                 if (bar) bar.style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
             }
 
+            // ========= Timeline (added) =========
+            // Plan assumption: today = 2026-02-24, deadline = 2026-03-19
+            const planStartISO = "2026-02-24";
+            const deadlineISO = "2026-03-19";
+
+            // Unchecked-only due dates (solo plan to hit 19/MAR)
+            const timeline = {
+                // Viewer — Access
+                "v-a-04": "2026-02-25",
+
+                // Viewer — Dashboard
+                "v-b-06": "2026-02-26",
+                "v-b-10": "2026-02-27",
+                "v-b-11": "2026-02-27",
+                "v-b-12": "2026-02-28",
+
+                // Viewer — Live Map
+                "v-c-02": "2026-03-02",
+                "v-c-03": "2026-03-03",
+                "v-c-05": "2026-03-03",
+                "v-c-11": "2026-03-04",
+
+                // Viewer — Posts Explorer
+                "v-d-02": "2026-03-05",
+                "v-d-04": "2026-03-05",
+                "v-d-07": "2026-03-06",
+                "v-d-09": "2026-03-06",
+                "v-d-10": "2026-03-06",
+                "v-d-11": "2026-03-07",
+                "v-d-12": "2026-03-08",
+                "v-d-13": "2026-03-13",
+                "v-d-14": "2026-03-13",
+                "v-d-15": "2026-03-14",
+                "v-d-16": "2026-03-14",
+                "v-d-17": "2026-03-15",
+
+                // Viewer — Overrides
+                "v-f-01": "2026-03-15",
+                "v-f-02": "2026-03-15",
+                "v-f-03": "2026-03-16",
+                "v-f-04": "2026-03-16",
+                "v-f-05": "2026-03-16",
+                "v-f-06": "2026-03-17",
+                "v-f-07": "2026-03-17",
+                "v-f-08": "2026-03-17",
+
+                // Admin — Foundations
+                "a-a-02": "2026-03-08",
+
+                // Admin — Projects
+                "a-b-03": "2026-03-09",
+                "a-b-05": "2026-03-09",
+                "a-b-07": "2026-03-10",
+                "a-b-08": "2026-03-10",
+
+                // Admin — Users & permissions
+                "a-c-01": "2026-02-25",
+                "a-c-02": "2026-02-25",
+                "a-c-03": "2026-02-26",
+                "a-c-04": "2026-02-26",
+                "a-c-05": "2026-02-27",
+                "a-c-06": "2026-02-27",
+                "a-c-07": "2026-02-27",
+                "a-c-08": "2026-02-28",
+                "a-c-09": "2026-02-28",
+                "a-c-10": "2026-03-01",
+                "a-c-11": "2026-03-01",
+                "a-c-12": "2026-03-01",
+                "a-c-13": "2026-03-02",
+                "a-c-14": "2026-03-02",
+                "a-c-15": "2026-03-03",
+                "a-c-16": "2026-03-03",
+                "a-c-17": "2026-03-04",
+
+                // Admin — Scrape Configs
+                "a-d-02": "2026-03-11",
+                "a-d-03": "2026-03-11",
+                "a-d-09": "2026-03-12",
+                "a-d-10": "2026-03-12",
+            };
+
+            const monthShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            function parseISODate(iso) {
+                // Use local time to avoid UTC shifting.
+                const [y, m, d] = iso.split("-").map(Number);
+                return new Date(y, m - 1, d, 23, 59, 59);
+            }
+
+            function fmtShort(iso) {
+                const d = parseISODate(iso);
+                const dd = String(d.getDate()).padStart(2, "0");
+                return `${dd} ${monthShort[d.getMonth()]}`;
+            }
+
+            function ensureMeta(li) {
+                let meta = li.querySelector(":scope > .meta");
+                if (!meta) {
+                    meta = document.createElement("div");
+                    meta.className = "meta";
+                    li.appendChild(meta);
+                }
+                return meta;
+            }
+
+            function renderDueBadges() {
+                checkboxes.forEach(cb => {
+                    const id = cb.getAttribute("data-id");
+                    const li = cb.closest(".item");
+                    if (!li) return;
+
+                    // Clean previous due badge if any
+                    const meta = li.querySelector(":scope > .meta");
+                    if (meta) meta.remove();
+
+                    // Only for unchecked items that have a due date
+                    const dueISO = timeline[id];
+                    if (!cb.checked && dueISO) {
+                        const metaBox = ensureMeta(li);
+                        const badge = document.createElement("span");
+                        badge.className = "due-badge";
+                        badge.dataset.due = dueISO;
+                        badge.textContent = `Due ${fmtShort(dueISO)}`;
+
+                        // Status coloring relative to the PLAN START (so it matches your “today is 24/FEB” plan)
+                        const planNow = parseISODate(planStartISO);
+                        const due = parseISODate(dueISO);
+                        const diffDays = Math.ceil((due - planNow) / 86400000);
+
+                        if (diffDays < 0) badge.classList.add("overdue");
+                        else if (diffDays <= 2) badge.classList.add("soon");
+
+                        metaBox.appendChild(badge);
+                    }
+                });
+            }
+
+            function updateTopbarStats() {
+                const planStart = parseISODate(planStartISO);
+                const deadline = parseISODate(deadlineISO);
+
+                const totalDays = Math.ceil((deadline - planStart) / 86400000);
+                const remaining = checkboxes.filter(cb => !cb.checked).length;
+
+                const planDaysEl = document.getElementById("planDays");
+                const remainingEl = document.getElementById("remainingTasks");
+
+                if (planDaysEl) planDaysEl.textContent = String(totalDays);
+                if (remainingEl) remainingEl.textContent = String(remaining);
+            }
+
             // Init: compute counts from HTML only
             sections.forEach(updateSectionProgress);
+
+            // Init: render due dates for unchecked items
+            renderDueBadges();
+            updateTopbarStats();
         })();
     </script>
 </body>
