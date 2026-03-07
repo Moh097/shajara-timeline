@@ -673,13 +673,13 @@
                                     </div>
                                 </li>
                                 <li class="item" data-text="kpi avg tension score 0-100">
-                                    <input type="checkbox" data-id="v-b-06">
+                                    <input type="checkbox" data-id="v-b-06" checked>
                                     <div class="text"><span class="label">KPI card: Avg tension score (0–100)</span>
                                     </div>
                                 </li>
 
                                 <li class="item" data-text="trend posts by source chart">
-                                    <input type="checkbox" data-id="v-b-11">
+                                    <input type="checkbox" data-id="v-b-11" checked>
                                     <div class="text"><span class="label">Trend: Posts by source chart</span></div>
                                 </li>
                                 <li class="item"
@@ -761,36 +761,26 @@
                                             allow up to last 30)</span></div>
                                 </li>
                                 <li class="item" data-text="filters source">
-                                    <input type="checkbox" data-id="v-d-02">
+                                    <input type="checkbox" data-id="v-d-02" checked>
                                     <div class="text"><span class="label">Filter: Source</span></div>
                                 </li>
                                 <li class="item" data-text="filters tension min max 0-100">
-                                    <input type="checkbox" data-id="v-d-04">
+                                    <input type="checkbox" data-id="v-d-04" checked>
                                     <div class="text"><span class="label">Filter: Tension min/max (0–100)</span>
                                     </div>
                                 </li>
                                 <li class="item" data-text="filters location governorate">
-                                    <input type="checkbox" data-id="v-d-07">
+                                    <input type="checkbox" data-id="v-d-07" checked>
                                     <div class="text"><span class="label">Filter: Location / Governorate</span>
                                     </div>
                                 </li>
-                                <li class="item" data-text="sort newest">
-                                    <input type="checkbox" data-id="v-d-09">
-                                    <div class="text"><span class="label">Sort: Newest</span></div>
-                                </li>
                                 <li class="item" data-text="sort highest tension">
-                                    <input type="checkbox" data-id="v-d-10">
+                                    <input type="checkbox" data-id="v-d-10" checked>
                                     <div class="text"><span class="label">Sort: Highest tension</span></div>
                                 </li>
-                                <li class="item" data-text="pagination cursor based preferred">
-                                    <input type="checkbox" data-id="v-d-11">
-                                    <div class="text"><span class="label">Pagination (cursor-based preferred)</span>
-                                    </div>
-                                </li>
-
                                 <li class="item"
                                     data-text="row shows post time source author channel snippet tension locations topic language">
-                                    <input type="checkbox" data-id="v-d-12">
+                                    <input type="checkbox" data-id="v-d-12" checked>
                                     <div class="text">
                                         <span class="label">Row shows: post time, source+author/channel, snippet,
                                             tension, locations, topic, language</span>
@@ -798,20 +788,20 @@
                                 </li>
 
                                 <li class="item" data-text="post detail raw text">
-                                    <input type="checkbox" data-id="v-d-13">
+                                    <input type="checkbox" data-id="v-d-13" checked>
                                     <div class="text"><span class="label">Post Detail: Raw text</span></div>
                                 </li>
                                 <li class="item" data-text="post detail normalized translated text project rule">
-                                    <input type="checkbox" data-id="v-d-14">
+                                    <input type="checkbox" data-id="v-d-14" checked>
                                     <div class="text"><span class="label">Post Detail: Normalized/translated text
                                             (project rule)</span></div>
                                 </li>
                                 <li class="item" data-text="post detail entities list">
-                                    <input type="checkbox" data-id="v-d-15">
+                                    <input type="checkbox" data-id="v-d-15" checked>
                                     <div class="text"><span class="label">Post Detail: Entities list</span></div>
                                 </li>
                                 <li class="item" data-text="post detail locations list">
-                                    <input type="checkbox" data-id="v-d-16">
+                                    <input type="checkbox" data-id="v-d-16" checked>
                                     <div class="text"><span class="label">Post Detail: Locations list</span></div>
                                 </li>
                             </ul>
@@ -985,7 +975,7 @@
                                 </li>
                                 <li class="item"
                                     data-text="project summary active sources enabled telegram x facebook phase 2">
-                                    <input type="checkbox" data-id="a-b-07">
+                                    <input type="checkbox" data-id="a-b-07" checked>
                                     <div class="text"><span class="label">Project summary shows: Active sources
                                             enabled (Telegram/X)</span></div>
                                 </li>
@@ -1124,12 +1114,12 @@
                                     <div class="text"><span class="label">Create scrape configuration</span></div>
                                 </li>
                                 <li class="item" data-text="edit scrape configuration direct save">
-                                    <input type="checkbox" data-id="a-d-02">
+                                    <input type="checkbox" data-id="a-d-02" checked>
                                     <div class="text"><span class="label">Edit scrape configuration (direct
                                             save)</span></div>
                                 </li>
                                 <li class="item" data-text="enable disable configuration">
-                                    <input type="checkbox" data-id="a-d-03">
+                                    <input type="checkbox" data-id="a-d-03" checked>
                                     <div class="text"><span class="label">Enable/disable configuration</span></div>
                                 </li>
 
@@ -1193,19 +1183,26 @@
                 });
             });
 
+            function getOwnSectionCheckboxes(section) {
+                const allInSection = $$('input[type="checkbox"][data-id]', section);
+                return allInSection.filter(cb => cb.closest('details.section') === section);
+            }
+
             function updateSectionProgress(section) {
-                const items = $$('input[type="checkbox"][data-id]', section);
+                const items = getOwnSectionCheckboxes(section);
                 const done = items.filter(i => i.checked).length;
                 const total = items.length;
 
-                const countEl = $('.count', section);
-                const bar = $('.progress > div', section);
+                const countEl = $(':scope > summary .count', section);
+                const bar = $(':scope > summary .progress > div', section);
 
                 if (countEl) countEl.textContent = `${done}/${total}`;
-                if (bar) bar.style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+                if (bar) {
+                    bar.style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+                }
             }
 
-            // ========= Timeline (added) =========
+            // ========= Timeline =========
             // Plan assumption: today = 2026-02-24, deadline = 2026-03-19
             const planStartISO = "2026-02-24";
             const deadlineISO = "2026-03-19";
@@ -1301,10 +1298,10 @@
             }
 
             function ensureMeta(li) {
-                let meta = li.querySelector(":scope > .meta");
+                let meta = li.querySelector(':scope > .meta');
                 if (!meta) {
-                    meta = document.createElement("div");
-                    meta.className = "meta";
+                    meta = document.createElement('div');
+                    meta.className = 'meta';
                     li.appendChild(meta);
                 }
                 return meta;
@@ -1317,7 +1314,7 @@
                     if (!li) return;
 
                     // Clean previous due badge if any
-                    const meta = li.querySelector(":scope > .meta");
+                    const meta = li.querySelector(':scope > .meta');
                     if (meta) meta.remove();
 
                     // Only for unchecked items that have a due date
@@ -1329,7 +1326,7 @@
                         badge.dataset.due = dueISO;
                         badge.textContent = `Due ${fmtShort(dueISO)}`;
 
-                        // Status coloring relative to the PLAN START (so it matches your “today is 24/FEB” plan)
+                        // Status coloring relative to the PLAN START
                         const planNow = parseISODate(planStartISO);
                         const due = parseISODate(dueISO);
                         const diffDays = Math.ceil((due - planNow) / 86400000);
@@ -1346,7 +1343,8 @@
                 const planStart = parseISODate(planStartISO);
                 const deadline = parseISODate(deadlineISO);
 
-                const totalDays = Math.ceil((deadline - planStart) / 86400000);
+                // Inclusive range: 24 Feb -> 19 Mar = 24 days
+                const totalDays = Math.floor((deadline - planStart) / 86400000) + 1;
                 const remaining = checkboxes.filter(cb => !cb.checked).length;
 
                 const planDaysEl = document.getElementById("planDays");
@@ -1356,12 +1354,13 @@
                 if (remainingEl) remainingEl.textContent = String(remaining);
             }
 
-            // Init: compute counts from HTML only
-            sections.forEach(updateSectionProgress);
+            function refreshAll() {
+                sections.forEach(updateSectionProgress);
+                renderDueBadges();
+                updateTopbarStats();
+            }
 
-            // Init: render due dates for unchecked items
-            renderDueBadges();
-            updateTopbarStats();
+            refreshAll();
         })();
     </script>
 </body>
